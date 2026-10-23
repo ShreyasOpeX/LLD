@@ -1,60 +1,59 @@
 # Low-Level Design (LLD)
 
-A structured, hands-on journey from object-oriented programming fundamentals to interview-ready Low-Level Design in Java.
+A practical, Java-focused guide to Low-Level Design — from object-oriented fundamentals to common SDE-1 interview problems.
 
-> **Learning approach:** Understand the intuition and trade-offs first, design before coding, implement independently, then review and refine. The goal is not to memorize patterns; it is to make sound design decisions and explain them clearly.
+> **Learning philosophy:** Understand the problem before choosing a pattern. Model responsibilities and object lifecycles, explain trade-offs, implement independently, and improve the design through review.
 
-## Learning roadmap
+## Learning dashboard
 
-| Stage | Topics | Status |
+| Stage | Focus | Status |
 |---|---|---|
 | 01 | OOP fundamentals and object relationships | In progress |
-| 02 | SOLID principles | Planned |
+| 02 | SOLID principles | Next |
 | 03 | UML and design workflow | Planned |
-| 04 | Creational, structural, and behavioral design patterns | Planned |
-| 05 | LLD interview problems | Planned |
-| 06 | Interview revision and mock designs | Planned |
+| 04 | Design patterns | Planned |
+| 05 | Complete LLD problems | Planned |
+| 06 | Interview revision | Planned |
 
-## Repository structure
+See [ROADMAP.md](ROADMAP.md) for the five-day intensive plan and expected deliverables.
 
-```text
-LLD/
-├── README.md
-├── ROADMAP.md
-├── 01-oop-fundamentals/
-│   ├── README.md
-│   └── object-relationships.md
-├── 02-solid-principles/
-├── 03-uml-and-design/
-├── 04-design-patterns/
-├── 05-lld-problems/
-└── 06-interview-revision/
-```
+## Documentation map
 
-Folders will receive focused notes as each topic is learned and reviewed. Empty future sections may be added when their content is ready.
+| Section | Contents |
+|---|---|
+| [01 — OOP Fundamentals](01-oop-fundamentals/README.md) | Four pillars, has-a vs. is-a, design intuition |
+| [Object Relationships](01-oop-fundamentals/object-relationships.md) | Association, aggregation, composition, UML notation, examples and exercises |
+| [02 — SOLID Principles](02-solid-principles/README.md) | SRP, OCP, LSP, ISP, DIP; violations and refactoring |
+| [03 — UML and Design](03-uml-and-design/README.md) | Requirements, class diagrams, relationships and design workflow |
+| [04 — Design Patterns](04-design-patterns/README.md) | Pattern intent, applicability, alternatives and trade-offs |
+| [05 — LLD Problems](05-lld-problems/README.md) | Parking Lot, Vending Machine, Elevator, Splitwise and more |
+| [06 — Interview Revision](06-interview-revision/README.md) | Checklists, questions, pitfalls and mock-interview preparation |
 
-## How to study each topic
+## How to use these notes
 
-1. **Intuition:** Explain the idea in your own words.
-2. **Model:** Identify responsibilities, relationships, and invariants.
-3. **Trade-offs:** Know when the technique helps and when it adds unnecessary complexity.
-4. **Practice:** Solve a small scenario before looking at a complete implementation.
-5. **Review:** Check edge cases, extensibility, testability, and interview communication.
+For each topic:
 
-## Design principles for this repository
+1. **Understand the intent** — what problem does the concept solve?
+2. **Model the domain** — identify responsibilities, invariants, relationships and lifecycle rules.
+3. **Compare alternatives** — understand trade-offs and the cost of added abstraction.
+4. **Practice independently** — attempt the design before looking at a complete solution.
+5. **Review and revise** — test edge cases, extensibility, readability and testability.
 
-- Prefer composition over inheritance when it better models the relationship.
-- Depend on stable abstractions when implementations may vary.
-- Keep classes focused on clear responsibilities.
-- Introduce patterns to solve real design problems, not just to use a named pattern.
-- Treat UML relationships as domain-modeling choices; Java references alone do not prove ownership.
-- Write code independently during exercises, then use review feedback to improve it.
+## Repository conventions
 
-## Progress
+- Notes use consistent headings, comparison tables and examples.
+- Mermaid diagrams are included when they clarify structure or behavior.
+- Code examples illustrate a concept; problem implementations are written independently during practice.
+- Patterns are introduced to solve a design problem, not to satisfy a checklist.
+- UML relationships reflect domain semantics; a Java reference alone does not prove ownership.
+- Progress is updated as sections are completed.
 
-- [x] Initialize repository and learning structure
-- [x] Document OOP pillars and object relationships
-- [ ] Study SOLID principles with design violations and refactoring
-- [ ] Document UML notation and the LLD interview workflow
-- [ ] Add design pattern notes and comparisons
-- [ ] Complete and document interview-style LLD problems
+## Progress checklist
+
+- [x] Initialize repository and roadmap
+- [x] Document OOP pillars
+- [x] Document association, aggregation and composition
+- [ ] Learn and apply SOLID principles
+- [ ] Practice UML and the LLD interview workflow
+- [ ] Compare core design patterns
+- [ ] Complete and review interview-style designs
