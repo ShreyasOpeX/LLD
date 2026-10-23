@@ -1,91 +1,103 @@
-# OOP Fundamentals
+# 01 — OOP Fundamentals
 
-Object-Oriented Programming (OOP) organizes software around objects that combine state and behavior. In LLD, OOP is a modeling toolkit: it helps represent domain concepts, define responsibilities, and control dependencies.
+Object-Oriented Programming organizes software around objects that combine state and behavior. In Low-Level Design, OOP is a modeling toolkit for defining responsibilities, protecting invariants and controlling dependencies.
+
+## At a glance
+
+| Pillar | Core question | Benefit |
+|---|---|---|
+| Encapsulation | Who can change this state, and how? | Protects invariants |
+| Abstraction | What contract should a caller depend on? | Hides implementation details |
+| Inheritance | Is this genuinely a subtype? | Models a valid is-a relationship |
+| Polymorphism | Can implementations vary behind a common type? | Supports extensibility |
 
 ## 1. Encapsulation
 
-**Idea:** Protect an object's state and control how it changes.
+**Intent:** Protect internal state and control valid state transitions.
 
-A class should enforce its own invariants rather than allowing arbitrary external mutation. For example, a bank account should reject invalid deposits instead of exposing a publicly mutable balance.
+A bank account should not expose its balance for arbitrary mutation. Instead, it should provide operations that validate changes and preserve business rules.
 
-**Why it matters**
+**Benefits**
 - Prevents invalid state.
-- Centralizes validation and business rules.
+- Keeps validation close to the data it protects.
 - Reduces coupling to implementation details.
 
-**Common mistake:** Making fields private but then exposing unrestricted setters for every field. Access modifiers help, but meaningful encapsulation comes from controlling valid state transitions.
+**Design smell:** Private fields paired with unrestricted setters for every field may still allow invalid states. Access modifiers help, but meaningful encapsulation means enforcing invariants.
 
 ## 2. Abstraction
 
-**Idea:** Expose a useful contract while hiding implementation details.
+**Intent:** Expose a useful contract while hiding implementation details.
 
-A checkout service can depend on a `PaymentProcessor` interface without needing to know whether payment is processed through UPI, a card, or another provider.
+A checkout service can depend on a `PaymentProcessor` contract without knowing whether a payment is handled by UPI, a card, or another provider.
 
-**Why it matters**
-- Callers depend on what a component promises, not its internal mechanism.
+**Benefits**
+- Callers depend on behavior rather than implementation.
 - Implementations can change behind a stable contract.
-- Components become easier to test with substitutes or fakes.
+- Tests can use substitutes or fakes.
 
-**Common mistake:** Creating interfaces for every class without a real need for substitution or a meaningful boundary.
+**Design smell:** Creating an interface for every class without a meaningful boundary or realistic need for variation adds indirection without much value.
 
 ## 3. Inheritance
 
-**Idea:** Model an **is-a** relationship in which a subtype can be used where its parent type is expected.
+**Intent:** Model an **is-a** relationship where a subtype can safely stand in for its parent.
 
-Inheritance can reuse behavior and enable polymorphism, but it also couples subclasses to the parent contract and implementation.
+Inheritance can share behavior and enable polymorphism, but it couples subclasses to the parent's contract and implementation.
 
-**Use it when**
-- The subtype genuinely satisfies the parent type's behavioral contract.
-- The hierarchy represents a stable domain relationship.
+**Consider it when**
+- The subtype satisfies the parent's behavioral expectations.
+- The hierarchy reflects a stable domain relationship.
 - Substitutability remains valid.
 
-**Be careful when**
-- A subclass overrides methods in ways that violate parent expectations.
-- Inheritance is used only to share a few lines of code.
-- Changes to the parent repeatedly break subclasses.
+**Be cautious when**
+- A subclass weakens or changes parent guarantees.
+- Inheritance is used only to reuse a few lines of code.
+- Parent changes repeatedly break subclasses.
 
 ## 4. Polymorphism
 
-**Idea:** Code can work with a common type while different implementations provide different behavior.
+**Intent:** Allow callers to work with a common type while concrete implementations provide different behavior.
 
-For example, a caller can invoke `pay(amount)` on a `PaymentProcessor`; the concrete processor determines how the operation is carried out.
+For example, code can invoke `pay(amount)` through a `PaymentProcessor` reference. The concrete implementation determines how the payment is processed.
 
-**Why it matters**
-- Reduces conditional logic based on concrete types.
-- Makes it easier to add implementations.
-- Supports extensible designs when behavior varies.
+**Benefits**
+- Reduces conditionals based on concrete types.
+- Makes adding implementations easier.
+- Supports extensibility when behavior genuinely varies.
 
-**Common mistake:** Assuming polymorphism automatically makes a design good. The abstraction must represent a real, stable contract.
+**Design smell:** Polymorphism is not automatically better than a conditional. Use it when the varying behavior and abstraction are meaningful.
 
-## Quick comparison
+## Has-a, is-a and uses-a
 
-| Pillar | Main question | Design benefit |
-|---|---|---|
-| Encapsulation | Who can change this state, and how? | Protects invariants |
-| Abstraction | What contract should callers depend on? | Hides implementation details |
-| Inheritance | Is this type genuinely a subtype? | Reuse and subtype polymorphism |
-| Polymorphism | Can different implementations satisfy the same contract? | Extensibility |
+| Relationship | Meaning | Example | Typical modeling choice |
+|---|---|---|---|
+| Is-a | A subtype of another type | Car is a Vehicle | Inheritance, if substitutability holds |
+| Has-a | One object contains or references another | Order has OrderLines | Association, aggregation or composition depending on semantics |
+| Uses-a | One component collaborates with another | OrderService uses Logger | Dependency or association |
 
-## Has-a vs. is-a
+A class should not extend another class simply to access one of its methods. Model the domain relationship first.
 
-- **Is-a:** A Car is a Vehicle — potentially inheritance, if the behavioral contract holds.
-- **Has-a:** An Order has OrderLines — typically an object reference or collection; often composition when the order owns the line-item lifecycle.
-- **Uses-a:** An OrderService uses a Logger — usually a dependency, not an inheritance relationship.
+See [Object Relationships](object-relationships.md) for association, aggregation, composition and their UML notation.
 
-A class should not extend another class merely because it needs one of its methods. Model the domain relationship first.
+## Connection to Spring Boot
 
-## Spring Boot connection
+Constructor-injecting a service interface is a common way to apply abstraction and reduce coupling. Dependency injection supplies a concrete implementation; polymorphism allows that implementation to provide the behavior.
 
-Constructor-injecting a service interface is a common use of abstraction and dependency inversion. The injected implementation provides the concrete behavior, while the consuming service can remain independent of that implementation.
+Dependency injection is a mechanism for supplying dependencies, not one of the four OOP pillars.
 
-Dependency injection is a way to supply dependencies; it is not itself one of the four OOP pillars.
+## Common interview pitfalls
+
+- Treating encapsulation as merely adding `private` modifiers.
+- Confusing abstraction with encapsulation.
+- Using inheritance solely for code reuse.
+- Designing an interface without a clear contract or reason for variation.
+- Assuming every relationship between objects is composition.
 
 ## Self-check
 
-1. Why is a private field with unrestricted public setters not necessarily well-encapsulated?
+1. Why can private fields with unrestricted setters still permit invalid states?
 2. What makes an interface useful instead of ceremonial?
-3. When can inheritance violate substitutability?
-4. How does polymorphism reduce conditionals?
-5. Why is a service that uses a logger not necessarily a subtype of the logger?
+3. How can inheritance violate substitutability?
+4. When can polymorphism simplify code?
+5. Why is a service that uses a logger not a subtype of the logger?
 
-See [Object Relationships](object-relationships.md) for association, aggregation, and composition.
+Try answering these aloud before moving on to SOLID.
