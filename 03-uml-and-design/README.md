@@ -1,28 +1,23 @@
 # 03 — UML and Design Workflow
 
-UML helps communicate a model; it does not replace reasoning about requirements, responsibilities or trade-offs.
+UML helps communicate a model. It does not replace requirement analysis, responsibility assignment or trade-off reasoning.
 
-## Planned topics
+## Topic index
 
-- [ ] Clarifying requirements and recording assumptions
-- [ ] Identifying entities, value objects and service responsibilities
-- [ ] Class diagrams: classes, attributes, operations and visibility
-- [ ] Association, multiplicity, inheritance, aggregation and composition
-- [ ] Sequence diagrams for object collaboration
-- [ ] State diagrams for lifecycle-heavy domains
-- [ ] Turning a class diagram into a testable implementation
+- [Class diagrams and notation](class-diagrams.md) — class boxes, visibility, relationships, multiplicity, sequence and state diagrams.
+- [LLD interview workflow](design-workflow.md) — requirements, assumptions, domain model, responsibilities, use cases and edge cases.
+- [Object relationships](../01-oop-fundamentals/object-relationships.md) — association, aggregation, composition and lifecycle ownership.
 
 ## Default interview workflow
 
-1. Clarify functional requirements and scope.
-2. Identify core use cases and important constraints.
-3. Extract domain concepts and invariants.
-4. Assign responsibilities and define collaborations.
-5. Draw a class diagram and validate relationships.
-6. Walk through key flows and edge cases.
-7. Implement incrementally and test behavior.
-8. Discuss alternatives, extensibility and trade-offs.
+1. Clarify functional requirements, constraints and non-goals.
+2. Identify core use cases and important invariants.
+3. Extract domain concepts and assign responsibilities.
+4. Model relationships and multiplicity.
+5. Walk through the main flows and edge cases.
+6. Implement and test incrementally.
+7. Explain alternatives, extension points and trade-offs.
 
-## Diagram convention
+## Diagram conventions
 
-Use Mermaid where it makes a design easier to understand and can be reviewed as text in Git. Keep diagrams focused; avoid including every class when a smaller view explains the decision.
+Use Mermaid where it makes a design easier to understand and can be reviewed as text in Git. Keep diagrams focused: show the classes and interactions that explain the decision rather than every possible detail.
