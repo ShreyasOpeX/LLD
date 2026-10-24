@@ -1,25 +1,38 @@
 # 02 — SOLID Principles
 
-SOLID is a set of design principles for keeping object-oriented systems easier to change, test and extend. The goal is not maximum abstraction; it is to reduce the cost and risk of likely changes.
+SOLID is a set of design principles that help object-oriented systems remain understandable, testable and adaptable to change. They are guidelines, not laws: the goal is to reduce change risk without adding unnecessary abstractions.
 
-## Topics
+## Principle index
 
-- [ ] **Single Responsibility Principle (SRP):** one cohesive reason for a class to change
-- [ ] **Open/Closed Principle (OCP):** extend behavior without repeatedly modifying stable code
-- [ ] **Liskov Substitution Principle (LSP):** subtypes preserve the expectations of their base contracts
-- [ ] **Interface Segregation Principle (ISP):** clients should not depend on methods they do not need
-- [ ] **Dependency Inversion Principle (DIP):** high-level policy should not depend directly on low-level details
+| Principle | Core idea | Detailed notes |
+|---|---|---|
+| **S — Single Responsibility (SRP)** | One cohesive reason to change | [srp.md](srp.md) |
+| **O — Open/Closed (OCP)** | Extend behavior without repeatedly modifying stable code | [ocp.md](ocp.md) |
+| **L — Liskov Substitution (LSP)** | Subtypes preserve the expectations of their base contract | [lsp.md](lsp.md) |
+| **I — Interface Segregation (ISP)** | Clients should not depend on methods they do not use | [isp.md](isp.md) |
+| **D — Dependency Inversion (DIP)** | High-level policy depends on abstractions, not concrete details | [dip.md](dip.md) |
 
-## Planned format
+## At a glance
 
-Each principle will include:
-1. Intuition and intent
-2. A realistic backend scenario
-3. A design smell or violation
-4. A refactoring strategy
-5. Trade-offs and when not to over-apply it
-6. Interview questions and a short self-check
+| Smell | Likely principle | First response |
+|---|---|---|
+| One class handles unrelated reasons for change | SRP | Split cohesive responsibilities |
+| A new variant requires editing a central conditional repeatedly | OCP | Isolate genuine variation behind a stable contract |
+| A subtype breaks promises callers rely on | LSP | Fix the contract or the hierarchy |
+| A client must implement irrelevant operations | ISP | Split the broad interface into focused contracts |
+| Business policy constructs concrete infrastructure directly | DIP | Make policy depend on an appropriate abstraction |
 
-## Learning note
+## Common over-application mistakes
 
-SOLID principles are guidelines, not mechanical laws. Evaluate the expected change, cohesion, dependency direction and complexity before adding interfaces or abstractions.
+- SRP does not mean one method per class.
+- OCP does not mean code must never change.
+- LSP is about behavior, not just matching method signatures.
+- ISP does not mean every interface must have one method.
+- DIP does not mean every class needs an interface.
+- Dependency injection is a mechanism; DIP is a design principle. They are related but not interchangeable.
+
+## How to study each principle
+
+Read the detailed note, identify the design smell, explain the refactor, and state the trade-off. Interviewers care more about reasoning than reciting an acronym.
+
+For fast revision, use [the Day 1 checklist](../06-interview-revision/day-1-checklist.md).
