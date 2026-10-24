@@ -1,22 +1,19 @@
 # 06 — Interview Revision
 
-This section is for concise revision after concepts and design exercises have been studied in depth.
+This section turns detailed topic notes into concise revision material for interview preparation.
 
-## Planned revision material
+## Revision guides
 
-- [ ] OOP and object relationship comparison sheets
-- [ ] SOLID principle definitions, violations and fixes
-- [ ] Design pattern intent and selection guide
-- [ ] UML notation and class-design checklist
-- [ ] Common LLD interview questions
-- [ ] Design smells and refactoring prompts
-- [ ] Mock interview checklist and retrospective template
+- [Day 1 checklist](day-1-checklist.md) — OOP pillars, object relationships, SOLID, UML notation, workflow and common pitfalls.
+- [LLD interview workflow](../03-uml-and-design/design-workflow.md) — a repeatable structure for problem-solving.
+- [Object relationships](../01-oop-fundamentals/object-relationships.md) — relationship selection and lifecycle reasoning.
+- [SOLID principle index](../02-solid-principles/README.md) — principle-by-principle notes and examples.
 
 ## LLD interview checklist
 
 Before finalizing a design, verify that you can explain:
 
-- What requirements and assumptions shape the model?
+- Which requirements and assumptions shape the model?
 - Which classes own state and enforce invariants?
 - Why does each class have its responsibilities?
 - What are the object relationships and lifecycle rules?
