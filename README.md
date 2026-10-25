@@ -12,7 +12,7 @@ A practical, Java-focused guide to Low-Level Design — from object-oriented fun
 | 02 | SOLID principles | Documented |
 | 03 | UML and design workflow | Documented |
 | 04 | Design patterns | Planned |
-| 05 | Complete LLD problems | Planned |
+| 05 | Complete LLD problems | Parking Lot design documented; implementation pending |
 | 06 | Interview revision | Day 1 guide available |
 
 See [ROADMAP.md](ROADMAP.md) for the five-day intensive plan and expected deliverables.
@@ -29,7 +29,8 @@ See [ROADMAP.md](ROADMAP.md) for the five-day intensive plan and expected delive
 | [Class diagrams](03-uml-and-design/class-diagrams.md) | Class boxes, visibility, relationships, multiplicity and diagrams |
 | [Design workflow](03-uml-and-design/design-workflow.md) | Requirements, responsibilities, flows, edge cases and Parking Lot example |
 | [04 — Design Patterns](04-design-patterns/README.md) | Pattern intent, applicability, alternatives and trade-offs |
-| [05 — LLD Problems](05-lld-problems/README.md) | Parking Lot, Vending Machine, Elevator, Splitwise and more |
+| [05 — LLD Problems](05-lld-problems/README.md) | Problem backlog and practice workflow |
+| [Parking Lot — complete design walkthrough](05-lld-problems/parking-lot/README.md) | Requirements, domain model, responsibilities, candidate APIs, UML, flows and edge cases |
 | [06 — Interview Revision](06-interview-revision/README.md) | Revision guides, checklists and interview preparation |
 
 ## How to use these notes
@@ -54,6 +55,8 @@ See [ROADMAP.md](ROADMAP.md) for the five-day intensive plan and expected delive
 - [x] Document OOP pillars and object relationships
 - [x] Document all five SOLID principles with examples and trade-offs
 - [x] Document UML notation and the LLD interview workflow
+- [x] Document the Parking Lot requirements, domain model, responsibilities, APIs, UML and core flows
+- [ ] Implement and test the Parking Lot design independently
 - [ ] Study and compare core design patterns
-- [ ] Complete and review interview-style designs
+- [ ] Complete and review additional interview-style designs
 - [ ] Finish mock interview and final revision
