@@ -4,11 +4,13 @@ Use these exercises to apply OOP, SOLID, UML and design patterns to complete dom
 
 ## Problem backlog
 
-- [ ] **Parking Lot** — vehicle types, parking spots, allocation strategy, tickets and fees
-- [ ] **Vending Machine** — inventory, payment, state transitions and dispensing
-- [ ] **Elevator System** — requests, scheduling policy, elevator state and coordination
-- [ ] **Splitwise** — users, expenses, split strategies, balances and settlement
-- [ ] **Library Management System** — catalog, copies, members, loans and reservations
+| Problem | Focus | Status |
+|---|---|---|
+| [Parking Lot — design walkthrough](parking-lot/README.md) | Requirements, spot allocation, tickets, fee policies, UML and flows | Design documented; implementation pending |
+| **Vending Machine** | Inventory, payment, state transitions and dispensing | Planned |
+| **Elevator System** | Requests, scheduling policy, elevator state and coordination | Planned |
+| **Splitwise** | Users, expenses, split strategies, balances and settlement | Planned |
+| **Library Management System** | Catalog, copies, members, loans and reservations | Planned |
 
 ## Template for each problem
 
